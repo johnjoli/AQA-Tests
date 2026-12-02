@@ -15,7 +15,7 @@
 
         <!-- Версии библиотек -->
         <junit.version>5.10.0</junit.version>
-        <selenide.version>7.0.4</selenide.version>
+        <selenide.version>7.19.3</selenide.version>
         <rest-assured.version>5.4.0</rest-assured.version>
         <allure.version>2.25.0</allure.version>
         <aspectj.version>1.9.22</aspectj.version>
