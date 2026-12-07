@@ -12,6 +12,8 @@ public class BaseTest {
     public static void setup() {
         Configuration.browser = "chrome";
         Configuration.baseUrl = "https://www.saucedemo.com";
+        Configuration.pageLoadStrategy = "eager";
+        Configuration.timeout = 15000;
         Configuration.headless = true;
     }
 
