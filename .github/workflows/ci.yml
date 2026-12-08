@@ -10,6 +10,24 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
+    # Добавляем сервис PostgreSQL
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: password
+          POSTGRES_USER: test_user
+          POSTGRES_DB: test_db
+        # Пробрасываем порт на хост
+        ports:
+          - 5432:5432
+        # Проверка, что база готова принимать подключения
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -21,6 +39,7 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
+      # Запускаем тесты в headless режиме
       - name: Run Tests
         run: mvn clean test -Dselenide.headless=true
 
@@ -30,4 +49,3 @@ jobs:
         with:
           name: allure-results
           path: allure-results
-          retention-days: 5
