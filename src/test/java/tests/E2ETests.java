@@ -9,7 +9,6 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 
 import static io.restassured.RestAssured.given;
-import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class E2ETests {
@@ -18,6 +17,9 @@ public class E2ETests {
     public void testUserCreationE2E() throws Exception {
         try (Connection connection = DbUtils.getConnection();
              Statement statement = connection.createStatement()) {
+
+            statement.execute("CREATE TABLE IF NOT EXISTS users (id SERIAL PRIMARY KEY, name VARCHAR(50))");
+            statement.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS job VARCHAR(50)");
             // Очистка таблицы
             statement.execute("DELETE FROM users");
 
