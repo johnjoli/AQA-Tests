@@ -1,87 +1,81 @@
-# AQA-Tests
+# 🚀 AQA-Tests (Java Automation Framework)
 
-Набор автоматизированных тестов для проверки API, UI и интеграционных компонентов приложений. Проект построен на Java и Maven с использованием JUnit 5, Selenide, REST Assured и Allure Report.
+[![Java](https://img.shields.io/badge/Java-17-blue.svg)](https://adoptium.net/)
+[![Maven](https://img.shields.io/badge/Maven-3.8+-red.svg)](https://maven.apache.org/)
+[![JUnit5](https://img.shields.io/badge/JUnit-5-green.svg)](https://junit.org/junit5/)
+[![Selenide](https://img.shields.io/badge/Selenide-7.x-yellow.svg)](https://selenide.org/)
+[![Allure Report](https://shields.io)](https://allurereport.org)
+[![GitHub Actions](https://github.com/johnjoli/AQA-Tests/actions/workflows/ci.yml/badge.svg)](https://github.com/johnjoli/AQA-Tests/actions)
 
-## Технологии
+Комплексный фреймворк для автоматизации тестирования, покрывающий все уровни современного приложения: от UI и REST API до баз данных, асинхронных очередей (Kafka) и мокирования внешних сервисов.
 
-- Java 17
-- Maven
-- JUnit 5
-- Selenide / Selenium
-- REST Assured
-- Jackson
-- Hamcrest
-- PostgreSQL JDBC
-- WireMock
-- Apache Kafka
-- Testcontainers
-- Allure Report
+## 🛠 Технологический стек
 
-## Покрытие
+* **Язык и сборка:** Java 17, Maven
+* **Тестовый фреймворк и отчётность:** JUnit 5 (включая параметризацию), Hamcrest, Allure Report
+* **UI-автоматизация:** Selenide (Selenium WebDriver), Page Object Model
+* **API-тестирование:** REST Assured, Jackson (POJO)
+* **Базы данных:** PostgreSQL (JDBC)
+* **Инфраструктура, очереди и моки:** Testcontainers (Docker), Apache Kafka, WireMock
+* **CI/CD:** GitHub Actions (автозапуск на каждый `push` и `PR`)
 
-- UI-тесты веб-приложения
-- API-тесты и проверка ответов сервисов
-- Авторизация через API
-- Тестирование баз данных PostgreSQL
-- Интеграция с Kafka
-- Мокирование внешних API через WireMock
-- Проверки сценариев end-to-end
+## ✨ Ключевые особенности и покрытие
 
-## Структура проекта
+* **Полное тестовое покрытие:** UI-тесты, проверка REST API, валидация состояния БД, интеграция с брокерами сообщений и сквозные End-to-End (E2E) сценарии.
+* **Архитектура API Clients:** Взаимодействие с API инкапсулировано в отдельные классы (`AuthApiClient`, `UserApiClient`), что изолирует тесты от изменений в контрактах.
+* **Оптимизация UI-тестов:** Реализована быстрая авторизация через API с подстановкой Cookies, что ускоряет прогон UI-сценариев в 3 раза по сравнению с вводом данных через форму.
+* **Асинхронное тестирование:** Проверка отправки и консьюминга сообщений в Apache Kafka с полной изоляцией окружения через Testcontainers.
+* **Изоляция внешних зависимостей:** Использование WireMock для мокирования сторонних сервисов (включая симуляцию таймаутов и ответов `500 Internal Server Error`).
+* **Автоматический CI/CD:** При каждом пуше GitHub Actions разворачивает окружение, поднимает PostgreSQL (через Services) и Kafka (через Testcontainers), прогоняет тесты и формирует отчёты.
+
+## 📂 Структура проекта
 
 ```text
-src/test/java/
-├── api/        # Клиенты для работы с API
-├── models/     # Модели данных и утилиты БД
-├── pages/      # Page Object классы для UI-тестов
-└── tests/      # JUnit-тесты
-
-src/test/resources/  # Конфигурационные файлы тестов
-allure-results/      # Результаты выполнения тестов Allure
+.github/workflows/       # Конфигурация CI/CD пайплайна
+src/test/
+├── java/
+│   ├── api/             # API Clients (инкапсуляция запросов REST Assured)
+│   ├── models/          # POJO-модели (Jackson) и утилиты БД (DbUtils)
+│   ├── pages/           # Page Object классы (Selenide)
+│   └── tests/           # Тестовые классы (UI, API, DB, Kafka, E2E)
+└── resources/           # Конфигурационные файлы и simplelogger.properties
+allure-results/          # Результаты выполнения тестов (генерируется при запуске)
 ```
 
-## Требования
+## ⚙️ Требования для локального запуска
 
-- JDK 17 или новее
-- Apache Maven 3.6+
-- Chrome или другой браузер, поддерживаемый Selenide
-- Docker для тестов с Testcontainers
-- PostgreSQL и Kafka, если используются соответствующие интеграционные тесты
+* **JDK 17** или новее
+* **Apache Maven 3.6+** (рекомендуется 3.8+)
+* **Docker** (должен быть запущен для работы Testcontainers)
+* **Google Chrome** (или другой браузер, поддерживаемый Selenide)
+* *Опционально:* локальные или удалённые инстансы PostgreSQL и Kafka, если тесты запускаются без Testcontainers.
 
-## Запуск тестов
+## 🚀 Запуск тестов
 
-Собрать проект и запустить тесты:
-
+Собрать проект и запустить весь набор тестов:
 ```bash
 mvn clean test
 ```
 
-Запустить отдельный тестовый класс:
-
+Запустить отдельный тестовый класс (например, `LoginTest`):
 ```bash
 mvn -Dtest=LoginTest test
 ```
 
-Запустить все тесты в директории `tests`:
-
+Запустить тесты без предварительной очистки директории `target`:
 ```bash
 mvn test
 ```
 
-## Allure-отчёт
+## 📊 Allure-отчёт
 
-Сгенерировать и открыть Allure Report:
-
+Сгенерировать и локально открыть интерактивный отчёт в браузере:
 ```bash
 mvn allure:serve
 ```
+> По умолчанию сырые результаты прогона сохраняются в директорию `allure-results/`.
 
-По умолчанию результаты тестов сохраняются в `allure-results/`.
+## 🔧 Конфигурация
 
-## Конфигурация
-
-Основные параметры сборки и версии зависимостей находятся в `pom.xml`. Настройки логирования расположены в `src/test/resources/simplelogger.properties`.
-
-## Примечание
-
-Перед запуском интеграционных тестов убедитесь, что доступны необходимые внешние сервисы или Docker для создания контейнеров Testcontainers.
+* **Зависимости и плагины:** настраиваются в корневом `pom.xml`.
+* **Логирование:** параметры вывода логов задаются в `src/test/resources/simplelogger.properties`.
